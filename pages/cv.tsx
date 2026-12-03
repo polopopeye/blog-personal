@@ -47,6 +47,78 @@ const ClockIcon = () => {
   );
 };
 
+interface Tech {
+  name: string;
+  /** Shown as written: '5', '> 6'… */
+  years: string;
+  favorite?: boolean;
+}
+
+// U+00AD: a long name breaks there, with a hyphen, only when its card is too
+// narrow ("Microservices" overflowed its card in the A4 print).
+const SOFT_HYPHEN = String.fromCharCode(0xad);
+
+// Years as of December 2026: they were last set on 2025-05-16, so whatever is
+// still in use got +1. Bump them here, in one place, on the next update.
+const FRONTEND_TECHS: Tech[] = [
+  { name: 'TypeScript', years: '5', favorite: true },
+  { name: 'React', years: '> 6', favorite: true },
+  { name: 'Next.js', years: '5', favorite: true },
+  { name: 'Tailwind CSS', years: '5', favorite: true },
+  { name: 'Jest / Vitest', years: '5', favorite: true },
+  { name: 'React Native', years: '2' },
+];
+
+const BACKEND_TECHS: Tech[] = [
+  { name: 'Node.js', years: '> 6', favorite: true },
+  { name: 'NestJS', years: '5', favorite: true },
+  { name: 'AWS', years: '4', favorite: true },
+  { name: `Micro${SOFT_HYPHEN}services`, years: '> 2', favorite: true },
+  { name: 'SST · AWS CDK', years: '2', favorite: true },
+  { name: 'Pulumi', years: '1' },
+  { name: 'Terraform', years: '1' },
+  { name: 'SQL · ORM', years: '> 6' },
+  { name: 'MongoDB', years: '5' },
+  { name: 'Datadog', years: '> 2' },
+  { name: 'Firebase', years: '5' },
+  { name: 'GCP', years: '4' },
+];
+
+const TechCard = ({ name, years, favorite }: Tech) => {
+  const { t } = useTranslation('common');
+
+  return (
+    <div
+      className={`grid rounded-xl border-solid border-4 ${
+        favorite ? 'border-yellow-100' : 'border-gray-300'
+      }`}
+    >
+      {favorite && <StarIcon />}
+      <h6 className="font-bold">{name}</h6>
+      <span className="text-sm">
+        <ClockIcon /> {years} {t(years === '1' ? 'year' : 'years')}
+      </span>
+    </div>
+  );
+};
+
+const TechGrid = ({ techs }: { techs: Tech[] }) => (
+  <div className="grid grid-cols-3 md:grid-cols-6 print:grid-cols-6 gap-2 text-center">
+    {techs.map((tech) => (
+      <TechCard key={tech.name} {...tech} />
+    ))}
+  </div>
+);
+
+// The current job gets bullets; the translation keys live in public/locales.
+const BETTERFLY_BULLETS = [
+  'job10desc2',
+  'job10desc3',
+  'job10desc4',
+  'job10desc5',
+  'job10desc6',
+];
+
 const Cv = () => {
   const { t } = useTranslation('common');
 
@@ -136,139 +208,10 @@ const Cv = () => {
               </h2>
 
               <h3 className="text-lg text-black">Frontend Technologies</h3>
-              <div className="grid grid-cols-3 md:grid-cols-6 print:grid-cols-6 gap-2 text-center">
-                <div className="grid rounded-xl border-solid border-4 border-yellow-100">
-                  <StarIcon></StarIcon>
-                  <h6 className="font-bold">TypeScript</h6>
-                  <span className="text-sm">
-                    <ClockIcon></ClockIcon> 4 {t('years')}
-                  </span>
-                </div>
-                <div className="grid rounded-xl border-solid border-4 border-yellow-100">
-                  <StarIcon></StarIcon>
-                  <h6 className="font-bold">React</h6>
-                  <span className="text-sm">
-                    <ClockIcon></ClockIcon> &gt; 5 {t('years')}
-                  </span>
-                </div>
+              <TechGrid techs={FRONTEND_TECHS} />
 
-                <div className="grid rounded-xl border-solid border-4 border-yellow-100">
-                  <StarIcon></StarIcon>
-                  <h6 className="font-bold"> Tailwind CSS </h6>
-                  <span className="text-sm">
-                    <ClockIcon></ClockIcon> 4 {t('years')}
-                  </span>
-                </div>
-                <div className="grid rounded-xl border-solid border-4 border-yellow-100">
-                  <StarIcon></StarIcon>
-                  <h6 className="font-bold">Next JS </h6>
-                  <span className="text-sm">
-                    <ClockIcon></ClockIcon> 4 {t('years')}
-                  </span>
-                </div>
-
-                <div className="grid rounded-xl border-solid border-4 border-gray-300">
-                  <h6 className="font-bold">Gatsby </h6>
-                  <span className="text-sm">
-                    <ClockIcon></ClockIcon> 3 {t('years')}
-                  </span>
-                </div>
-
-                <div className="grid rounded-xl border-solid border-4 border-gray-300">
-                  <h6 className="font-bold">React Native</h6>
-                  <span className="text-sm">
-                    <ClockIcon></ClockIcon> 2 {t('years')}
-                  </span>
-                </div>
-
-                <div className="grid rounded-xl border-solid border-4 border-gray-300">
-                  <StarIcon></StarIcon>
-                  <h6 className="font-bold">Jest/Cypress</h6>
-                  <span className="text-sm">
-                    <ClockIcon></ClockIcon> 4 {t('years')}
-                  </span>
-                </div>
-
-                <div className="grid rounded-xl border-solid border-4 border-gray-300">
-                  <h6 className="font-bold">Jquery </h6>
-                  <span className="text-sm">
-                    <ClockIcon></ClockIcon> &gt; 5 {t('years')}
-                  </span>
-                </div>
-              </div>
-
-              <h3 className="text-lg text-black mt-4">Backend Technologies</h3>
-              <div className="grid grid-cols-3 md:grid-cols-6 print:grid-cols-6 gap-2 text-center">
-                <div className="grid rounded-xl border-solid border-4 border-yellow-100">
-                  <StarIcon></StarIcon>
-                  <h6 className="font-bold">Node JS </h6>
-                  <span className="text-sm">
-                    <ClockIcon></ClockIcon> &gt; 5 {t('years')}
-                  </span>
-                </div>
-
-                <div className="grid rounded-xl border-solid border-4 border-yellow-100">
-                  <StarIcon></StarIcon>
-                  <h6 className="font-bold">Nest JS </h6>
-                  <span className="text-sm">
-                    <ClockIcon></ClockIcon> 4 {t('years')}
-                  </span>
-                </div>
-
-                <div className="grid rounded-xl border-solid border-4 border-gray-300">
-                  <h6 className="font-bold">Firebase</h6>
-                  <span className="text-sm">
-                    <ClockIcon></ClockIcon> 4 {t('years')}
-                  </span>
-                </div>
-
-                <div className="grid rounded-xl border-solid border-4 border-gray-300">
-                  <h6 className="font-bold">MongoDB</h6>
-                  <span className="text-sm">
-                    <ClockIcon></ClockIcon> 4 {t('years')}
-                  </span>
-                </div>
-
-                <div className="grid rounded-xl border-solid border-4 border-gray-300">
-                  <h6 className="font-bold">Go lang</h6>
-                  <span className="text-sm">
-                    <ClockIcon></ClockIcon> 2 {t('years')}
-                  </span>
-                </div>
-
-                <div className="grid rounded-xl border-solid border-4 border-gray-300">
-                  <h6 className="font-bold"> TensorFlowJS</h6>
-                  <span className="text-sm">
-                    <ClockIcon></ClockIcon> 2 {t('years')}
-                  </span>
-                </div>
-
-                <div className="grid rounded-xl border-solid border-4 border-gray-300">
-                  <h6 className="font-bold">MySQL & ORM</h6>
-                  <span className="text-sm">
-                    <ClockIcon></ClockIcon> &gt; 5 {t('years')}
-                  </span>
-                </div>
-                <div className="grid rounded-xl border-solid border-4 border-gray-300">
-                  <h6 className="font-bold">AWS</h6>
-                  <span className="text-sm">
-                    <ClockIcon></ClockIcon> 3 {t('years')}
-                  </span>
-                </div>
-                <div className="grid rounded-xl border-solid border-4 border-gray-300">
-                  <StarIcon></StarIcon>
-                  <h6 className="font-bold">GCP</h6>
-                  <span className="text-sm">
-                    <ClockIcon></ClockIcon> 4 {t('years')}
-                  </span>
-                </div>
-                <div className="grid rounded-xl border-solid border-4 border-gray-300">
-                  <h6 className="font-bold">Heroku </h6>
-                  <span className="text-sm">
-                    <ClockIcon></ClockIcon> 4 {t('years')}
-                  </span>
-                </div>
-              </div>
+              <h3 className="text-lg text-black mt-4">Backend & Cloud</h3>
+              <TechGrid techs={BACKEND_TECHS} />
 
               <div className="mt-8 mb-0 pb-0">{t('techSub')}</div>
             </div>
@@ -295,6 +238,11 @@ const Cv = () => {
                 <>
                   {t('job10desc')} <br />
                   {t('job10desc1')}
+                  <ul className="list-disc pl-5 mt-1">
+                    {BETTERFLY_BULLETS.map((key) => (
+                      <li key={key}>{t(key)}</li>
+                    ))}
+                  </ul>
                 </>
               }
             />
