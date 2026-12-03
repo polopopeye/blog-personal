@@ -127,7 +127,9 @@ const Cv = () => {
             </div>
           </div>
           <section className="break-inside-avoid">
-            <p className="mt-2.1 text-md text-gray-800 leading-normal">
+            {/* a <div>, not a <p>: it wraps <div>/<h2>/<h3>, which a <p> cannot
+                hold — the browser closes the <p> early and hydration fails (#418) */}
+            <div className="mt-2.1 text-md text-gray-800 leading-normal">
               <div className="p-2 m-2">{t('description1')}</div>
               <h2 className="mt-4 mb-2 font-bold tracking-widest text-sm2 text-black print:font-bold">
                 {t('techs')}
@@ -269,7 +271,7 @@ const Cv = () => {
               </div>
 
               <div className="mt-8 mb-0 pb-0">{t('techSub')}</div>
-            </p>
+            </div>
 
             <h1 className="text-black font-bolder my-2">
               {t('techSub2')}

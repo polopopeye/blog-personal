@@ -30,14 +30,15 @@ const ExperienceCard = ({
 
         <p className="leading-normal text-md text-gray-800 mt-2">{dates}</p>
       </header>
-      <p className="mt-2.1 text-md text-gray-700 leading-normal">
+      {/* a <div>, not a <p>: a <p> cannot hold the <div> below (hydration #418) */}
+      <div className="mt-2.1 text-md text-gray-700 leading-normal">
         {referenceSpan && (
           <span className="flex px-4  bg-gray-300">{referenceSpan}</span>
         )}
         <div className=" border-2 border-gray-300 rounded-b-md p-1">
           {description}
         </div>
-      </p>
+      </div>
     </section>
   );
 };
