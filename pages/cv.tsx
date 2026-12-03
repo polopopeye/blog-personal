@@ -290,7 +290,7 @@ const Cv = () => {
             </h2>
             <ExperienceCard
               title={'Betterfly'}
-              dates={t('april') + ' 2024 - ' + t('may') + ' 2025'}
+              dates={t('april') + ' 2024 - ' + t('present')}
               description={
                 <>
                   {t('job10desc')} <br />
