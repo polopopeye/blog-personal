@@ -2,6 +2,7 @@
   "name": "blog-personal-kenneth",
   "version": "0.1.0",
   "private": true,
+  "packageManager": "pnpm@10.28.1",
   "scripts": {
     "dev": "next dev -p 3500",
     "build": "next build",

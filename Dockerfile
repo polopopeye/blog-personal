@@ -2,9 +2,13 @@ FROM node:20-alpine
 
 WORKDIR /app
 
-RUN npm install -g pnpm
-
 COPY package.json pnpm-lock.yaml ./
+
+# pnpm is pinned by package.json's "packageManager" (the version that wrote
+# pnpm-lock.yaml). The unpinned `npm install -g pnpm` pulled pnpm 11+, which
+# turns the dependencies' unapproved build scripts into a hard error
+# (ERR_PNPM_IGNORED_BUILDS): every deploy failed and the old image stayed up.
+RUN npm install -g "$(node -p "require('./package.json').packageManager")"
 RUN pnpm install --frozen-lockfile
 
 COPY . .
