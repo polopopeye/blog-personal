@@ -84,7 +84,7 @@
   "job10desc3": "Transacciones: pagos con tarjeta sobre Swan (banking-as-a-service) —autorización de pagos y webhooks—, pagos recurrentes, membresías y ciclos de nómina.",
   "job10desc4": "Arquitectura: TypeScript sobre Lambda, API Gateway, DynamoDB, PostgreSQL con Prisma y SNS/SQS; infraestructura como código con SST (AWS CDK) y Terraform, y contratos OpenAPI.",
   "job10desc5": "Calidad y observabilidad: tests con Jest, SonarQube, tests sintéticos de API en Datadog y escaneo de vulnerabilidades con Trivy.",
-  "job10desc6": "Migración: empecé mejorando la plataforma legacy y lideré el backend de la nueva app, con una transición fluida para empresas y empleados.",
+  "job10desc6": "Migración: empecé mejorando la plataforma legacy y después desarrollé el backend de la nueva app, con una transición fluida para empresas y empleados.",
   "footercvmsg": "Proyectos personales en mi Github \"polopopeye\" o en mi blog, kennethsuarez.es",
   "educationTitle": "EDUCACIÓN",
   "education1": "Técnico en sistemas microinformaticos y redes locales",

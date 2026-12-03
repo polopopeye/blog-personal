@@ -84,7 +84,7 @@
   "job10desc3": "トランザクション：Swan（BaaS）を利用したカード決済（決済の承認とWebhook）、定期支払い、メンバーシップ、給与サイクル。",
   "job10desc4": "アーキテクチャ：Lambda、API Gateway、DynamoDB、PostgreSQL（Prisma）、SNS/SQS上のTypeScript。SST（AWS CDK）とTerraformによるInfrastructure as Code、OpenAPIによるAPI契約。",
   "job10desc5": "品質とオブザーバビリティ：Jestによるテスト、SonarQube、DatadogによるAPI合成テスト、Trivyによる脆弱性スキャン。",
-  "job10desc6": "移行：レガシープラットフォームの改善から始め、新しいアプリのバックエンド開発を主導し、企業と従業員にとってスムーズな移行を実現しました。",
+  "job10desc6": "移行：レガシープラットフォームの改善から始め、その後新しいアプリのバックエンドを開発し、企業と従業員にとってスムーズな移行を実現しました。",
   "footercvmsg": "私のGithub \"polopopeye\"または私のブログkennethsuarez.esの個人プロジェクト",
   "educationTitle": "教育",
   "education1": "マイクロコンピュータシステムとローカルネットワークの技術者",
