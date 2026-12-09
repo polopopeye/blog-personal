@@ -92,7 +92,7 @@ const Cv = () => {
                   {t('contactDetails')}
                 </span>
                 <div className="p-2 border-2 border-gray-300 rounded-b-md">
-                  {t('phoneNumberField')}: <b> +34604144510 </b> <br />
+                  {t('phoneNumberField')}: <b> +34602636720 </b> <br />
                   {t('emailField')}: <b> kenneth7e7a@gmail.com </b> <br />
                   {t('githubField')}: <b> @polopopeye </b> <br />
                   {t('LinkedInField')}: <b> /in/kennethsuarez/ </b> <br />
