@@ -92,7 +92,7 @@ const Cv = () => {
                   {t('contactDetails')}
                 </span>
                 <div className="p-2 border-2 border-gray-300 rounded-b-md">
-                  {t('phoneNumberField')}: <b> +34602636720 </b> <br />
+                  {t('phoneNumberField')}: <b> +34604144510 </b> <br />
                   {t('emailField')}: <b> kenneth7e7a@gmail.com </b> <br />
                   {t('githubField')}: <b> @polopopeye </b> <br />
                   {t('LinkedInField')}: <b> /in/kennethsuarez/ </b> <br />
@@ -286,7 +286,7 @@ const Cv = () => {
             </h2>
             <ExperienceCard
               title={'Betterfly'}
-              dates={t('april') + ' 2024 - ' + t('may') + ' 2025'}
+              dates={t('april') + ' 2024 - ' + t('december') + ' 2026'}
               description={
                 <>
                   {t('job10desc')} <br />
