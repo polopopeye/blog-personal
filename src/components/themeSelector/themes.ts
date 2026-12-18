@@ -5,7 +5,6 @@
 export const THEMES = [
   { id: 'theme-dark', swatch: ['#0d1117', '#1fb8c1', '#e6edf3'] },
   { id: 'theme-light', swatch: ['#f4f1ea', '#0b7d84', '#1d232a'] },
-  { id: 'theme-default', swatch: ['#08d9d6', '#cc1248', '#eaeaea'] },
   { id: 'theme-funny', swatch: ['#fff45c', '#ff4fd8', '#39ff14'] },
 ] as const;
 
@@ -20,6 +19,13 @@ export const isTheme = (value: unknown): value is ThemeId => THEMES.some((theme)
 /** The theme painted on <html> right now (set by the boot script or by applyTheme). */
 export const paintedTheme = (): ThemeId | undefined =>
   THEMES.find((theme) => document.documentElement.classList.contains(theme.id))?.id;
+
+/** Fades the colours for a moment, so switching theme doesn't flash (global.css). */
+export const startThemeTransition = () => {
+  const root = document.documentElement;
+  root.classList.add('theme-switching');
+  window.setTimeout(() => root.classList.remove('theme-switching'), 500);
+};
 
 /** Paints the theme on <html> and remembers it for the next visit. */
 export const applyTheme = (theme: ThemeId) => {

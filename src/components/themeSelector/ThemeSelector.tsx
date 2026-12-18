@@ -5,7 +5,7 @@ import { useSelector } from 'react-redux';
 import store, { type RootState } from '../../store';
 import currentThemeSlice from '../../store/slice/currentTheme';
 import { bandButton, bandButtonChevron, menuItem, menuPanel } from '../utils/menuStyles';
-import { THEMES, type ThemeId } from './themes';
+import { THEMES, startThemeTransition, type ThemeId } from './themes';
 
 const ThemeSelector = () => {
   const { t } = useTranslation('common');
@@ -13,6 +13,7 @@ const ThemeSelector = () => {
 
   const choose = (theme: ThemeId) => {
     if (theme !== store.getState().currentTheme) {
+      startThemeTransition();
       store.dispatch(currentThemeSlice.actions.setData(theme));
     }
   };

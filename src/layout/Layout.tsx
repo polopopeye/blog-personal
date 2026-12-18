@@ -5,6 +5,7 @@ import store, { type RootState } from '../store';
 import Header from './header/Header';
 
 import Sidebar from './sidebar/Sidebar';
+import FunnyFloaters from './FunnyFloaters';
 import Footer from './footer/Footer';
 
 import SubMenu from './Menu/SubMenu/SubMenu';
@@ -62,6 +63,7 @@ const Layout = ({ children }: LayoutProps) => {
         className="pattern-diagonal flex flex-row min-h-screen bg-secondary text-quaternary"
         style={{ overflow: 'hidden' }}
       >
+        <FunnyFloaters />
         <Sidebar />
         <main className="flex flex-col flex-grow  w-full -ml-64 md:ml-0 transition-all duration-150 ease-in">
           <Header />

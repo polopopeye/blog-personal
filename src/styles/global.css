@@ -52,6 +52,14 @@ img {
   --page-ink-alpha: 0.025;
   --color-sidebar-ink: 31 184 193;
   --sidebar-ink-alpha: 0.07;
+  /* The light that drifts behind the page, and how fast things move. */
+  --glow-1: 31 184 193;
+  --glow-1-alpha: 0.24;
+  --glow-2: 124 92 255;
+  --glow-2-alpha: 0.2;
+  --waves-speed: 14s;
+  --circuit-speed: 60s;
+  --aurora-speed: 30s;
   color-scheme: dark;
 }
 
@@ -76,34 +84,17 @@ img {
   --page-ink-alpha: 0.035;
   --color-sidebar-ink: 11 125 132;
   --sidebar-ink-alpha: 0.06;
+  --glow-1: 11 125 132;
+  --glow-1-alpha: 0.16;
+  --glow-2: 251 146 60;
+  --glow-2-alpha: 0.18;
+  --waves-speed: 14s;
+  --circuit-speed: 60s;
+  --aurora-speed: 30s;
   color-scheme: light;
 }
 
-/* Classic: the colours the site was born with, readable now. */
-.theme-default {
-  --color-primary: 8 217 214;
-  --color-secondary: 234 234 234;
-  --color-tertiary: 204 18 72;
-  --color-quaternary: 37 42 52;
-  --color-surface: 255 255 255;
-  --color-muted: 79 88 102;
-  --color-line: 37 42 52;
-  --color-on-tertiary: 255 255 255;
-  --color-link: 194 16 63;
-  --color-sidebar-text: 37 42 52;
-  --color-sidebar-muted: 28 79 82;
-  --color-sidebar-accent: 138 10 48;
-  --color-band: 204 18 72;
-  --color-band-ink: 37 42 52;
-  --band-ink-alpha: 0.3;
-  --color-page-ink: 37 42 52;
-  --page-ink-alpha: 0.04;
-  --color-sidebar-ink: 37 42 52;
-  --sidebar-ink-alpha: 0.08;
-  color-scheme: light;
-}
-
-/* Troll: Comic Sans, neon and everything slightly crooked. Still readable. */
+/* Funny: Comic Sans, neon, crooked cards and everything moving. Still readable. */
 .theme-funny {
   --color-primary: 255 79 216;
   --color-secondary: 255 244 92;
@@ -124,6 +115,13 @@ img {
   --page-ink-alpha: 0.14;
   --color-sidebar-ink: 42 10 61;
   --sidebar-ink-alpha: 0.14;
+  --glow-1: 255 0 200;
+  --glow-1-alpha: 0.3;
+  --glow-2: 0 229 255;
+  --glow-2-alpha: 0.32;
+  --waves-speed: 3.5s;
+  --circuit-speed: 14s;
+  --aurora-speed: 10s;
   color-scheme: light;
 }
 
@@ -135,11 +133,19 @@ html {
 /*
  * Background patterns. The SVGs are black shapes used as masks, so each
  * theme decides their colour and strength.
+ *
+ * They move. Each pattern layer is one tile bigger than its box and slides
+ * exactly one tile, so the loop has no jump, and only `transform` is
+ * animated: the GPU moves it without repainting the page.
  */
 /* :where() keeps this weak, so "absolute" or "md:fixed" on the element still win. */
 :where(.pattern-waves, .pattern-diagonal, .pattern-circuit) {
   position: relative;
   isolation: isolate;
+}
+
+:where(.pattern-waves, .pattern-circuit) {
+  overflow: hidden;
 }
 
 .pattern-waves::before,
@@ -152,25 +158,146 @@ html {
   pointer-events: none;
 }
 
+/* Waves: one tile (56px) wider on the left, they slide to the right. */
 .pattern-waves::before {
+  left: -56px;
   background-color: rgb(var(--color-band-ink) / var(--band-ink-alpha));
   -webkit-mask: url('../images/svg/endlessClouds.svg') 0 0 / 56px 28px repeat;
   mask: url('../images/svg/endlessClouds.svg') 0 0 / 56px 28px repeat;
 }
 
+/* Diagonal lines: pinned to the screen, under the whole page. */
 .pattern-diagonal::before {
+  position: fixed;
+  left: -6px;
   background-color: rgb(var(--color-page-ink) / var(--page-ink-alpha));
   -webkit-mask: url('../images/svg/diagonalLines.svg') 0 0 / 6px 6px repeat;
   mask: url('../images/svg/diagonalLines.svg') 0 0 / 6px 6px repeat;
 }
 
+/* Circuit: one tile (304px) taller at the bottom, it flows upwards. */
 .pattern-circuit::before {
+  bottom: -304px;
   background-color: rgb(var(--color-sidebar-ink) / var(--sidebar-ink-alpha));
   -webkit-mask: url('../images/svg/circuitBoard.svg') 0 0 / 304px 304px repeat;
   mask: url('../images/svg/circuitBoard.svg') 0 0 / 304px 304px repeat;
 }
 
-/* The troll theme. */
+/* Two soft lights drifting behind the page; they show between the cards. */
+.pattern-diagonal::after {
+  content: '';
+  position: fixed;
+  inset: -25%;
+  z-index: -2;
+  pointer-events: none;
+  background:
+    radial-gradient(34% 38% at 28% 30%, rgb(var(--glow-1) / var(--glow-1-alpha)), transparent 72%),
+    radial-gradient(30% 34% at 74% 70%, rgb(var(--glow-2) / var(--glow-2-alpha)), transparent 72%);
+}
+
+/* Emojis floating up in the funny theme (src/layout/FunnyFloaters.tsx). */
+.funny-floaters {
+  display: none;
+}
+
+.theme-funny .funny-floaters {
+  display: block;
+  position: fixed;
+  inset: 0;
+  z-index: -1;
+  overflow: hidden;
+  pointer-events: none;
+}
+
+.funny-floaters span {
+  position: absolute;
+  bottom: -4rem;
+  opacity: 0.6;
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  .pattern-waves::before {
+    animation: slide-right-56 var(--waves-speed, 14s) linear infinite;
+    will-change: transform;
+  }
+
+  .pattern-circuit::before {
+    animation: slide-up-304 var(--circuit-speed, 60s) linear infinite;
+    will-change: transform;
+  }
+
+  .pattern-diagonal::after {
+    animation: drift-lights var(--aurora-speed, 30s) ease-in-out infinite alternate;
+    will-change: transform;
+  }
+
+  .theme-funny .pattern-diagonal::before {
+    animation: slide-right-6 1.2s linear infinite;
+    will-change: transform;
+  }
+
+  .theme-funny .funny-floaters span {
+    animation: float-up linear infinite;
+    will-change: transform;
+  }
+}
+
+@keyframes slide-right-56 {
+  to {
+    transform: translate3d(56px, 0, 0);
+  }
+}
+
+@keyframes slide-right-6 {
+  to {
+    transform: translate3d(6px, 0, 0);
+  }
+}
+
+@keyframes slide-up-304 {
+  to {
+    transform: translate3d(0, -304px, 0);
+  }
+}
+
+@keyframes drift-lights {
+  0% {
+    transform: translate3d(-6%, -4%, 0) rotate(0deg) scale(1);
+  }
+  50% {
+    transform: translate3d(4%, 5%, 0) rotate(12deg) scale(1.12);
+  }
+  100% {
+    transform: translate3d(8%, -3%, 0) rotate(-8deg) scale(1.04);
+  }
+}
+
+@keyframes float-up {
+  0% {
+    transform: translate3d(0, 0, 0) rotate(0deg);
+  }
+  50% {
+    transform: translate3d(var(--sway, 30px), -55vh, 0) rotate(180deg);
+  }
+  100% {
+    transform: translate3d(0, -115vh, 0) rotate(360deg);
+  }
+}
+
+/* Switching theme fades the colours instead of flashing (see themes.ts). */
+html.theme-switching,
+html.theme-switching *,
+html.theme-switching *::before,
+html.theme-switching *::after {
+  transition:
+    background-color 0.45s ease,
+    color 0.45s ease,
+    border-color 0.45s ease,
+    outline-color 0.45s ease,
+    fill 0.45s ease !important;
+}
+
+/* The funny theme. */
 .theme-funny body,
 .theme-funny body * {
   font-family: 'Comic Sans MS', 'Comic Neue', 'Chalkboard SE', 'Comic Sans', cursive !important;
@@ -204,23 +331,12 @@ html {
 }
 
 @media (prefers-reduced-motion: no-preference) {
-  .theme-funny .pattern-waves::before {
-    animation: troll-waves 6s linear infinite;
-  }
-
   .theme-funny .troll-spin:hover {
     animation: troll-spin 0.8s ease-in-out;
   }
 
   .theme-funny .troll-tilt:hover {
     transform: rotate(0deg) scale(1.02);
-  }
-}
-
-@keyframes troll-waves {
-  to {
-    -webkit-mask-position: 56px 0;
-    mask-position: 56px 0;
   }
 }
 
@@ -333,6 +449,12 @@ html {
   /* The printed CV is always black on white, whatever the theme. */
   html {
     background: #fff !important;
+  }
+
+  .pattern-diagonal::before,
+  .pattern-diagonal::after,
+  .funny-floaters {
+    display: none !important;
   }
 
   /* ...and never in Comic Sans. */
