@@ -35,7 +35,7 @@ const SubMenu = () => {
   const isCv = router.pathname === '/cv';
 
   return (
-    <div className="pattern-waves print:hidden bg-band mt-[73px] md:mt-0 md:ml-64 md:pr-64 w-full relative z-20 shadow-[inset_0_-1px_0_rgb(0_0_0/0.08)]">
+    <div className="pattern-waves band-hue print:hidden bg-band mt-[73px] md:mt-0 md:ml-64 md:pr-64 w-full relative z-20 shadow-[inset_0_-1px_0_rgb(0_0_0/0.08)]">
       <div className="flex flex-wrap items-center justify-center gap-3 px-4 py-7">
         <LanguageSelector />
         <ThemeSelector />

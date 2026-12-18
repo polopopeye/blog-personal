@@ -6,7 +6,7 @@ import { faGithub } from '@fortawesome/free-brands-svg-icons';
 const Footer = () => {
   const { t } = useTranslation('common');
   return (
-    <footer className="footer pattern-waves select-none bg-band text-on-tertiary print:hidden md:ml-64 md:pr-64 w-full">
+    <footer className="footer pattern-waves band-hue select-none bg-band text-on-tertiary print:hidden md:ml-64 md:pr-64 w-full">
       <div className="footer-content flex flex-col items-center justify-center gap-3 px-4 py-6 text-sm sm:flex-row">
         <span role="img" aria-label="Hot bro" className="font-semibold">
           {t('developed')} 🥵🥵🥵

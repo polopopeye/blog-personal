@@ -61,7 +61,9 @@ const Layout = ({ children }: LayoutProps) => {
       <script async src="https://www.googletagmanager.com/gtag/js?id=G-GX77BSZGDV"></script>
       <div
         className="pattern-diagonal flex flex-row min-h-screen bg-secondary text-quaternary"
-        style={{ overflow: 'hidden' }}
+        // "clip" hides the sideways overflow like "hidden" did, but without
+        // becoming a scroll box, so sticky bars (the tech filters) still work.
+        style={{ overflow: 'clip' }}
       >
         <FunnyFloaters />
         <Sidebar />
