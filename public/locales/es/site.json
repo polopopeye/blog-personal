@@ -1,0 +1,149 @@
+{
+  "skip": "Saltar al contenido",
+  "nav": {
+    "work": "Trabajo",
+    "stack": "Stack",
+    "writing": "Artículos",
+    "cv": "CV",
+    "language": "Idioma"
+  },
+  "hero": {
+    "title": "Construyo los backends que hay detrás de nóminas, pagos y beneficios para empleados.",
+    "sub": "Más de 8 años haciendo software, sobre todo con TypeScript, Node.js y React. Llevo años trabajando en remoto con equipos repartidos.",
+    "available": "Buscando mi próximo trabajo.",
+    "cv": "Ver mi CV",
+    "email": "Escríbeme",
+    "photoAlt": "Kenneth Suárez sonriendo con los dos pulgares arriba",
+    "role": "Desarrollador full stack en Barcelona"
+  },
+  "work": {
+    "title": "Lo que he construido",
+    "betterfly": {
+      "name": "Retribución flexible y transacciones",
+      "company": "Betterfly",
+      "dates": "2024 – 2026",
+      "text": "Era el responsable del engine de Retribución Flexible, el servicio con el que las empresas dan a sus empleados beneficios con ventajas fiscales. También fui uno de los principales desarrolladores del engine de transacciones, con pagos con tarjeta, pagos recurrentes y ciclos de nómina.",
+      "detail": "Microservicios serverless orientados a eventos, en TypeScript sobre AWS. También construí el backend de la app nueva que sustituyó a la plataforma antigua, y las empresas se pasaron sin problemas."
+    },
+    "d3a": {
+      "name": "Una pizarra 3D para estrategia deportiva",
+      "company": "1d3a",
+      "text": "Una pizarra virtual en 3D para preparar estrategias deportivas, que usan equipos como el FC Barcelona, y una herramienta de edición de vídeo para entrenadores. Al cliente le gustó tanto la pizarra que me contrató directamente para seguir ampliándola.",
+      "detail": "Three.js, WebGL y Node.js."
+    },
+    "axa": {
+      "name": "Chatbots en Asia y Europa",
+      "company": "AXA, a través de Amaris",
+      "text": "Una app y un panel para gestionar los chatbots que AXA usaba en Asia y Europa, con copias de seguridad diarias y el recorrido de cada usuario para detectar problemas en tiempo real.",
+      "detail": "Node.js, React y NLP.js."
+    },
+    "moreTitle": "Además",
+    "more": [
+      {
+        "company": "Embat",
+        "text": "Gestión de tesorería y proyección de escenarios para una fintech. React y Google Cloud Functions."
+      },
+      {
+        "company": "Union Avatars",
+        "text": "Un conversor y visor de avatares 3D, que también servía para mostrar NFT en OpenSea. React y Python."
+      },
+      {
+        "company": "MVST.",
+        "text": "La web de un banco de inversión en Berlín, con una herramienta para valorar empresas a partir de sus datos. Next.js, Strapi y GraphQL."
+      },
+      {
+        "company": "LambdaLoopers",
+        "text": "Funcionalidades de backoffice para una plataforma de métricas: informes en PDF, paneles y seguimiento de usuarios. React y Azure Functions."
+      }
+    ]
+  },
+  "own": {
+    "title": "Por mi cuenta",
+    "trading": {
+      "name": "Una plataforma de trading automático",
+      "text": "Mi propia plataforma, que opera con dinero real las 24 horas. Un backend en NestJS con MongoDB y Redis, y una flota de workers en Rust que optimizan las estrategias."
+    }
+  },
+  "how": {
+    "title": "Cómo trabajo",
+    "items": [
+      "Escribo primero los tests, con TDD y BDD, y separo las reglas de negocio de la infraestructura.",
+      "Llevo una funcionalidad desde el primer prototipo hasta producción, y la mantengo después del lanzamiento.",
+      "Vigilo producción: tests sintéticos con Datadog, y SonarQube y Trivy en el pipeline."
+    ]
+  },
+  "stack": {
+    "title": "Stack",
+    "summary": "TypeScript, Node.js con NestJS, React y Next.js, serverless en AWS, PostgreSQL, MongoDB y Redis.",
+    "link": "Ver el stack entero y dónde lo usé"
+  },
+  "writing": {
+    "title": "Artículos",
+    "read": "Leer el artículo",
+    "empty": "Todavía no hay artículos en este idioma."
+  },
+  "contact": {
+    "title": "Hablemos",
+    "text": "La forma más rápida de contactarme es por correo.",
+    "cvTitle": "Descarga mi CV",
+    "pdfEs": "Español",
+    "pdfEn": "Inglés",
+    "pdfJp": "Japonés"
+  },
+  "footer": {
+    "code": "El código de esta web está en GitHub"
+  },
+  "tech": {
+    "seo": "Stack",
+    "title": "El stack con el que trabajo",
+    "intro": "Agrupado por cómo lo uso hoy, con los sitios donde lo usé.",
+    "groups": {
+      "now": "Con lo que trabajo ahora",
+      "also": "También en producción",
+      "quality": "Tests y calidad",
+      "start": "Por donde empecé"
+    },
+    "where": {
+      "typescript": "Betterfly, mi plataforma de trading y esta web",
+      "node": "NestJS y Express. Betterfly, AXA y mi plataforma de trading",
+      "react": "Embat, Union Avatars, AXA y esta web",
+      "aws": "Lambda, API Gateway, SNS/SQS y DynamoDB, con SST y Terraform. Betterfly",
+      "postgres": "Betterfly",
+      "mongodb": "Mi plataforma de trading",
+      "redis": "Mi plataforma de trading",
+      "python": "Union Avatars",
+      "rust": "Los workers de mi plataforma de trading",
+      "three": "1d3a",
+      "graphql": "Con Strapi, en MVST.",
+      "gcp": "Cloud Functions en Embat",
+      "azure": "Azure Functions en LambdaLoopers",
+      "firebase": "Esta web",
+      "docker": "Mi plataforma de trading",
+      "jest": "Betterfly, Eucalypto Group y esta web",
+      "storybook": "Embat y Union Avatars",
+      "datadog": "Tests sintéticos en Betterfly, RUM en Union Avatars",
+      "sonar": "Análisis de código y de vulnerabilidades en Betterfly",
+      "cypress": "Eucalypto Group",
+      "php": "Laravel y CodeIgniter, en mi propia agencia",
+      "wordpress": "WordPress y PrestaShop, mis primeras webs",
+      "tailwind": "Esta web y Eucalypto Group"
+    }
+  },
+  "article": {
+    "back": "Volver a los artículos",
+    "loading": "Cargando el artículo…",
+    "notFound": "Este artículo no existe."
+  },
+  "notFound": {
+    "title": "Esta página no existe.",
+    "text": "Quizá el enlace es antiguo. Estas sí existen:",
+    "home": "Inicio",
+    "cv": "Mi CV"
+  },
+  "seo": {
+    "home": "Kenneth Suárez · Desarrollador full stack",
+    "tech": "Stack · Kenneth Suárez",
+    "notFound": "Página no encontrada · Kenneth Suárez",
+    "article": "Artículo · Kenneth Suárez"
+  }
+}
