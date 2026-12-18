@@ -1,155 +1,117 @@
 import { Transition } from '@headlessui/react';
+import { Bars3Icon, MagnifyingGlassIcon, XMarkIcon } from '@heroicons/react/24/outline';
 import { useState } from 'react';
+import { useRouter } from 'next/router';
+import { useTranslation } from 'next-i18next';
 
 import profileUrl from '../../images/profile.jpg';
 import HeaderMenu from './../Menu/Header/HeaderMenu';
-
 import SearchInput from './modules/SearchInput';
-import bgHeader from '../../images/svg/diagonalLines.svg';
-import useLocation from '../../components/utils/useLocation';
 
-const Header = ({ siteTitle }) => {
-  const [showMenu, setshowMenu] = useState(false);
-  const [showSearch, setshowSearch] = useState(false);
+// Pages without articles to search.
+const PAGES_WITHOUT_SEARCH = ['/tech', '/cv', '/conectar', '/crear'];
 
-  const LogoContainer = () => {
-    return (
-      <>
-        <a href="/" className="mx-4 flex flex-row items-center">
-          <img
-            src={typeof profileUrl === 'string' ? profileUrl : profileUrl?.src}
-            alt="HOT Bro"
-            className="h-16 w-full bg-gray-200 border rounded-full print:hidden"
-          />
+const iconButton =
+  'flex h-10 w-10 items-center justify-center rounded-full text-sidebar-text transition hover:bg-line/10 focus:outline-none focus-visible:ring-2 focus-visible:ring-tertiary';
 
-          <span className="flex flex-col ml-2">
-            <span className="truncate w-20 font-mono font-semibold tracking-wide leading-none">
-              Kenneth Suarez
-            </span>
-            <span className="truncate w-20 text-gray-500 text-xs leading-none mt-1">
-              Full Stack Developer
-            </span>
-          </span>
-        </a>
-      </>
-    );
-  };
+const LogoContainer = () => {
+  const { t } = useTranslation('common');
 
-  const location = useLocation();
+  return (
+    <a href="/" className="flex min-w-0 flex-row items-center gap-3">
+      <img
+        src={typeof profileUrl === 'string' ? profileUrl : profileUrl?.src}
+        alt="HOT Bro"
+        className="troll-spin h-12 w-12 shrink-0 rounded-full object-cover ring-2 ring-tertiary ring-offset-2 ring-offset-primary print:hidden"
+      />
+      <span className="flex min-w-0 flex-col">
+        <span className="truncate font-mono text-base font-bold leading-tight text-sidebar-text">Kenneth Suarez</span>
+        <span className="truncate text-xs leading-tight text-sidebar-muted">{t('titleDevPosition')}</span>
+      </span>
+    </a>
+  );
+};
 
-  if (location.loading) return <div>loading</div>;
+const Header = () => {
+  const [showMenu, setShowMenu] = useState(false);
+  const [showSearch, setShowSearch] = useState(false);
+  const { pathname } = useRouter();
+
+  const hasSearch = !PAGES_WITHOUT_SEARCH.includes(pathname.replace(/\/$/, ''));
 
   return (
     <>
-      <header
-        className="md:hidden md:pr-72 md:ml-64 print:hidden w-full  fixed z-10 shadow py-4 px-4 transform translate-y-0 transition-all duration-150 ease-in bg-secondary block"
-        style={{
-          backgroundImage: `url(${bgHeader})`,
-        }}
-      >
-        {/* Mobile */}
-        <div className="md:hidden print:hidden flex header-content items-center flex-row">
+      {/* Mobile */}
+      <header className="md:hidden print:hidden fixed z-30 w-full border-b border-line/10 bg-primary/95 px-4 py-3 shadow-lg shadow-black/10 backdrop-blur">
+        <div className="flex items-center gap-2">
           <LogoContainer />
 
-          <div className="print:hidden flex ml-auto">
-            {location.location.pathname !== '/tech/' &&
-              location.location.pathname !== '/tech' &&
-              location.location.pathname !== '/cv/' &&
-              location.location.pathname !== '/cv' &&
-              location.location.pathname !== '/conectar/' &&
-              location.location.pathname !== '/conectar' &&
-              location.location.pathname !== '/crear/' &&
-              location.location.pathname !== '/crear' && (
-                <div className="md:hidden flex">
-                  <button
-                    onClick={() => {
-                      setshowSearch((prev) => !prev);
-                      setshowMenu(false);
-                    }}
-                    className="flex items-center justify-center text-white h-10 w-10 border-transparent"
-                  >
-                    <svg
-                      role={'img'}
-                      className="h-6 w-6 text-white"
-                      fill="none"
-                      strokeLinecap="round"
-                      strokeLinejoin="round"
-                      strokeWidth="2"
-                      viewBox="0 0 24 24"
-                      stroke="currentColor"
-                    >
-                      <path d="M21 21l-6-6m2-5a7 7 0 11-14 0 7 7 0 0114 0z" />
-                    </svg>
-                  </button>
-                </div>
-              )}
+          <div className="ml-auto flex items-center gap-1">
+            {hasSearch && (
+              <button
+                type="button"
+                aria-label="Search"
+                onClick={() => {
+                  setShowSearch((prev) => !prev);
+                  setShowMenu(false);
+                }}
+                className={iconButton}
+              >
+                <MagnifyingGlassIcon className="h-6 w-6" />
+              </button>
+            )}
 
             <button
-              className="md:hidden flex text-center align-text-bottom mt-2 ml-6 mr-4"
+              type="button"
+              aria-label="Menu"
+              aria-expanded={showMenu}
               onClick={() => {
-                setshowSearch(false);
-                setshowMenu((prev) => !prev);
+                setShowSearch(false);
+                setShowMenu((prev) => !prev);
               }}
+              className={iconButton}
             >
-              <svg
-                xmlns="http://www.w3.org/2000/svg"
-                className="h-6 w-6 text-white"
-                fill="none"
-                viewBox="0 0 24 24"
-                stroke="currentColor"
-              >
-                <path
-                  strokeLinecap="round"
-                  strokeLinejoin="round"
-                  strokeWidth={2}
-                  d="M4 6h16M4 12h16M4 18h16"
-                />
-              </svg>
+              {showMenu ? <XMarkIcon className="h-6 w-6" /> : <Bars3Icon className="h-6 w-6" />}
             </button>
           </div>
         </div>
 
         <Transition
           show={showSearch}
-          enter="transition-all duration-500"
-          enterFrom="h-0 opacity-0"
-          enterTo="h-12 opacity-100"
-          leave="transition-all duration-500"
-          leaveFrom="h-12 opacity-100"
-          leaveTo="h-0 opacity-0"
+          enter="transition-all duration-300"
+          enterFrom="max-h-0 opacity-0"
+          enterTo="max-h-20 opacity-100"
+          leave="transition-all duration-200"
+          leaveFrom="max-h-20 opacity-100"
+          leaveTo="max-h-0 opacity-0"
         >
-          <SearchInput />
+          <div className="overflow-hidden pb-1 pt-3">
+            <SearchInput />
+          </div>
         </Transition>
         <Transition
           show={showMenu}
-          enter="transition-all duration-500"
-          enterFrom="h-0 opacity-0"
-          enterTo="h-52 opacity-100"
-          leave="transition-all duration-500"
-          leaveFrom="h-52 opacity-100"
-          leaveTo="h-0 opacity-0"
+          enter="transition-all duration-300"
+          enterFrom="max-h-0 opacity-0"
+          enterTo="max-h-96 opacity-100"
+          leave="transition-all duration-200"
+          leaveFrom="max-h-96 opacity-100"
+          leaveTo="max-h-0 opacity-0"
         >
-          <HeaderMenu />
+          <div className="overflow-hidden">
+            <HeaderMenu />
+          </div>
         </Transition>
       </header>
-      {/* Desktop */}
-      {location.location.pathname !== '/tech/' &&
-        location.location.pathname !== '/tech' &&
-        location.location.pathname !== '/cv/' &&
-        location.location.pathname !== '/cv' &&
-        location.location.pathname !== '/conectar/' &&
-        location.location.pathname !== '/conectar' &&
-        location.location.pathname !== '/crear/' &&
-        location.location.pathname !== '/crear' && (
-          <header
-            className="hidden md:block md:pr-72 md:ml-64 print:hidden w-full  fixed z-10 shadow py-4 px-4 transform translate-y-0 transition-all duration-150 ease-in bg-secondary"
-            style={{
-              backgroundImage: `url(${bgHeader})`,
-            }}
-          >
+
+      {/* Desktop: the search bar that stays on top once the band scrolls away. */}
+      {hasSearch && (
+        <header className="hidden md:block md:pr-72 md:ml-64 print:hidden w-full fixed z-10 border-b border-line/10 bg-secondary/90 px-6 py-3 shadow-lg shadow-black/10 backdrop-blur">
+          <div className="mx-auto max-w-3xl">
             <SearchInput />
-          </header>
-        )}
+          </div>
+        </header>
+      )}
     </>
   );
 };

@@ -14,9 +14,9 @@ const SidebarMenu = () => {
   const { t } = useTranslation('common');
 
   const defaultClassNameButton =
-    'transition-all duration-500 flex flex-row items-center h-10 px-3 rounded-lg text-gray-300 hover:bg-gray-100 hover:text-gray-700';
+    'flex h-11 flex-row items-center gap-3 rounded-xl px-3 font-mono text-[15px] text-sidebar-muted transition-colors duration-200 hover:bg-line/10 hover:text-sidebar-text';
   const defaultClassNameActiveButton =
-    'flex flex-row items-center h-10 px-3 rounded-lg text-gray-700 bg-gray-100';
+    'flex h-11 flex-row items-center gap-3 rounded-xl px-3 font-mono text-[15px] font-semibold bg-tertiary text-on-tertiary shadow-md shadow-black/15';
 
   const menuData = [
     {
@@ -75,7 +75,9 @@ const SidebarMenu = () => {
         return <BottonCreator key={index} data={data} />;
       })}
 
-      <IconsRowSocial classCss="text-white" />
+      <li className="mt-5 border-t border-line/10 pt-4">
+        <IconsRowSocial />
+      </li>
     </ul>
   );
 };

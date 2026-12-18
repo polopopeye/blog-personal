@@ -56,7 +56,7 @@ const Tech = () => {
       ],
     },
     {
-      name: 'Angular JS',
+      name: 'AngularJS',
       years: '1', // Years of experience
       date: '2020', //Learned On
       description: t('angular'),
@@ -76,7 +76,7 @@ const Tech = () => {
       ],
     },
     {
-      name: 'cloudflare',
+      name: 'Cloudflare',
       years: '> 4', // Years of experience
       date: '2016', //Learned On
       description: t('cloudflare'),
@@ -93,7 +93,7 @@ const Tech = () => {
       ],
     },
     {
-      name: 'codeIgniter',
+      name: 'CodeIgniter',
       years: '> 4', // Years of experience
       date: '2016', //Learned On
       description: t('codeigniter'),
@@ -106,7 +106,7 @@ const Tech = () => {
       ],
     },
     {
-      name: 'cypress',
+      name: 'Cypress',
       years: '> 4', // Years of experience
       date: '2016', //Learned On
       description: t('cypress'),
@@ -120,7 +120,7 @@ const Tech = () => {
       ],
     },
     {
-      name: 'firebase',
+      name: 'Firebase',
       years: '3', // Years of experience
       date: '2020', //Learned On
       description: t('firebase'),
@@ -134,7 +134,7 @@ const Tech = () => {
       ],
     },
     {
-      name: 'gatsby',
+      name: 'Gatsby',
       years: '3', // Years of experience
       date: '2020', //Learned On
       description: t('gatsby'),
@@ -148,7 +148,7 @@ const Tech = () => {
       ],
     },
     {
-      name: 'google cloud',
+      name: 'Google Cloud',
       years: '3', // Years of experience
       date: '2020', //Learned On
       description: t('googleCloud'),
@@ -217,7 +217,7 @@ const Tech = () => {
       ],
     },
     {
-      name: 'laravel',
+      name: 'Laravel',
       years: '3', // Years of experience
       date: '2020', //Learned On
       description: t('laravel'),
@@ -225,7 +225,7 @@ const Tech = () => {
       src: laravel,
     },
     {
-      name: 'mongodb',
+      name: 'MongoDB',
       years: '3', // Years of experience
       date: '2020', //Learned On
       description: t('mongodb'),
@@ -238,14 +238,14 @@ const Tech = () => {
       ],
     },
     {
-      name: 'mysql',
+      name: 'MySQL',
       years: '>4', // Years of experience
       date: '2016', //Learned On
       description: t('mysql'),
       src: mysql,
     },
     {
-      name: 'Nest JS',
+      name: 'NestJS',
       years: '>4', // Years of experience
       date: '2016', //Learned On
       description: t('nestjs'),
@@ -259,7 +259,7 @@ const Tech = () => {
       ],
     },
     {
-      name: 'Next JS',
+      name: 'Next.js',
       years: '>4', // Years of experience
       date: '2016', //Learned On
       description: t('nextjs'),
@@ -273,7 +273,7 @@ const Tech = () => {
       ],
     },
     {
-      name: 'Node JS',
+      name: 'Node.js',
       years: '>4', // Years of experience
       date: '2016', //Learned On
       description: t('nodejs'),
@@ -299,7 +299,7 @@ const Tech = () => {
       ],
     },
     {
-      name: 'Sanity JS',
+      name: 'Sanity',
       years: '1', // Years of experience
       date: '2022', //Learned On
       description: t('sanityjs'),
@@ -307,7 +307,7 @@ const Tech = () => {
       src: sanityjs,
     },
     {
-      name: 'Tailwind css',
+      name: 'Tailwind CSS',
       years: '3', // Years of experience
       date: '2019', //Learned On
       description: t('tailwind'),
@@ -325,7 +325,7 @@ const Tech = () => {
       ],
     },
     {
-      name: 'Tensorflow JS',
+      name: 'TensorFlow.js',
       years: '>4', // Years of experience
       date: '2016', //Learned On
       description: t('tensorflowjs'),
@@ -339,7 +339,7 @@ const Tech = () => {
       ],
     },
     {
-      name: 'Three JS',
+      name: 'Three.js',
       years: '>4', // Years of experience
       date: '2016', //Learned On
       description: t('threejs'),
@@ -347,7 +347,7 @@ const Tech = () => {
       src: threejs,
     },
     {
-      name: 'Typescript',
+      name: 'TypeScript',
       years: '3', // Years of experience
       date: '2020', //Learned On
       description: t('typescript'),
@@ -355,7 +355,7 @@ const Tech = () => {
       src: typescript,
     },
     {
-      name: 'webgl',
+      name: 'WebGL',
       years: '>4', // Years of experience
       date: '2016', //Learned On
       description: t('webgl'),
@@ -363,7 +363,7 @@ const Tech = () => {
       src: webgl,
     },
     {
-      name: 'wordpress',
+      name: 'WordPress',
       years: '>4', // Years of experience
       date: '2016', //Learned On
       description: t('wordpress'),
@@ -371,7 +371,7 @@ const Tech = () => {
       src: wordpress,
     },
     {
-      name: 'GO lang',
+      name: 'Go',
       years: '2', // Years of experience
       date: '2020', //Learned On
       description: t('golang'),
@@ -393,51 +393,44 @@ const Tech = () => {
         <div className="flex-1 flex flex-col overflow-hidden">
           <div className="flex-1 flex items-stretch overflow-hidden">
             <main className="flex-1 ">
-              <div className="pt-8 max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+              <div className="pt-10 max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
                 <div className="flex">
-                  <h1 className="flex-1 text-2xl font-bold text-gray-100">
-                    {t('tech.title')}
-                  </h1>
+                  <h1 className="flex-1 text-3xl font-bold tracking-tight text-quaternary">{t('tech.title')}</h1>
                 </div>
 
-                <section
-                  className="mt-8 pb-16"
-                  aria-labelledby="gallery-heading"
-                >
-                  <ul className="grid grid-cols-2 gap-x-4 gap-y-8 sm:grid-cols-3 sm:gap-x-6 md:grid-cols-3 lg:grid-cols-4 xl:grid-cols-5 xl:gap-x-8">
+                <section className="mt-8 pb-16" aria-labelledby="gallery-heading">
+                  <ul className="grid grid-cols-2 gap-4 sm:grid-cols-3 sm:gap-6 lg:grid-cols-4 xl:grid-cols-5">
                     {files.map((file, i) => {
-                      const {
-                        name,
-                        years,
-                        date,
-                        description,
-                        src,
-                        projects,
-                      } = file;
+                      const { name, years, date, description, src, projects } = file;
                       return (
-                        <li
-                          onClick={() => {
-                            handleOpenSideOver({
-                              name: name,
-                              description: description,
-                              years: years,
-                              date: date,
-                              source: typeof src === 'string' ? src : src?.src,
-                              sharedWith: projects,
-                            });
-                          }}
-                          key={i}
-                        >
-                          <div className="group block w-full aspect-w-8 aspect-h-8 rounded-lg bg-primary overflow-hidden">
-                            <img
-                              src={typeof src === 'string' ? src : src?.src}
-                              className="p-4 w-full h-auto bg-gray-100 rounded-md"
-                              alt=""
-                            />
-                            <p className="mt-4 ml-4 block text-xl h-8 font-bold text-black bg-gradient-to-b from-gray-100 to-transparent   truncate">
+                        <li key={i} className="troll-tilt">
+                          <button
+                            type="button"
+                            onClick={() => {
+                              handleOpenSideOver({
+                                name: name,
+                                description: description,
+                                years: years,
+                                date: date,
+                                source: typeof src === 'string' ? src : src?.src,
+                                sharedWith: projects,
+                              });
+                            }}
+                            className="troll-card group flex w-full flex-col overflow-hidden rounded-2xl bg-surface text-left shadow-lg shadow-black/10 ring-1 ring-line/10 transition duration-200 hover:-translate-y-1 hover:shadow-xl hover:ring-2 hover:ring-tertiary focus:outline-none focus-visible:ring-2 focus-visible:ring-tertiary"
+                          >
+                            {/* Logos are drawn for a white background, so they all get one. */}
+                            <span className="flex h-36 w-full items-center justify-center bg-white p-6 sm:h-40">
+                              <img
+                                src={typeof src === 'string' ? src : src?.src}
+                                className="max-h-full max-w-full object-contain transition duration-300 group-hover:scale-105"
+                                alt=""
+                                loading="lazy"
+                              />
+                            </span>
+                            <span className="block truncate border-t border-line/10 px-4 py-3 font-semibold text-quaternary">
                               {name}
-                            </p>
-                          </div>
+                            </span>
+                          </button>
                         </li>
                       );
                     })}

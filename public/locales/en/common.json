@@ -10,11 +10,11 @@
   "curriculum.title": "Resume ",
   "dashboard.title": "Dashboard ",
   "create.title": "Create ",
-  "selectTheme": "Select Theme",
+  "selectTheme": "Theme",
   "selectLanguage": "Language",
-  "theme-dark": "Dark Theme",
-  "theme-default": "Default Theme",
-  "theme-funny": "Funny Theme",
+  "theme-dark": "Night",
+  "theme-default": "Classic",
+  "theme-funny": "Troll mode 🤡",
   "sryNotFound": "Sorry, no results...",
   "edit": "Edit Article",
   "fetching": "Loading article...",
@@ -87,5 +87,6 @@
   "footercvmsg": "Personal projects on my Github \"polopopeye\" or on my blog, kennethsuarez.es",
   "educationTitle": "EDUCATION",
   "education1": "Technician in microcomputer systems and local networks",
-  "education2": "I started an MSC in Cybersecurity in Estonia, but decided to focus more on web development which is what I like most"
+  "education2": "I started an MSC in Cybersecurity in Estonia, but decided to focus more on web development which is what I like most",
+  "theme-light": "Day"
 }

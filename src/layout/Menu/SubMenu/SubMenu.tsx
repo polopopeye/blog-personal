@@ -1,67 +1,45 @@
 import { ArrowDownTrayIcon } from '@heroicons/react/24/solid';
-import React, { useEffect, useState } from 'react';
+import React from 'react';
 import { useTranslation } from 'next-i18next';
+import { useRouter } from 'next/router';
 import LanguageSelector from '../../../components/languageSelector/LanguageSelector';
 import ThemeSelector from '../../../components/themeSelector/ThemeSelector';
-import { useRouter } from 'next/router';
-import bgSubmenu from './../../../images/svg/endlessClouds.svg';
+
+const PDF_BY_LANGUAGE: Record<string, string> = {
+  es: '/pdf/es.pdf',
+  en: '/pdf/en.pdf',
+  jp: '/pdf/jp.pdf',
+};
 
 const DownloadPdfBtn = ({ url }: { url: string }) => {
   const { t } = useTranslation('common');
-  const [pdfSrc, setpdfSrc] = useState(url);
-
-  useEffect(() => {
-    setpdfSrc(url);
-  }, [url]);
 
   return (
     <a
       target="_blank"
       rel="noreferrer"
-      href={pdfSrc}
-      className="hover:bg-primary mx-auto px-4 h-9 text-sm font-medium z-0 text-quaternary bg-secondary rounded-md whitespace-nowrap mt-4 items-center flex transition-all duration-500"
+      href={url}
+      className="inline-flex h-10 items-center gap-2 whitespace-nowrap rounded-full bg-quaternary px-5 text-sm font-semibold text-secondary shadow-lg shadow-black/20 transition hover:-translate-y-0.5 hover:shadow-xl focus:outline-none focus-visible:ring-2 focus-visible:ring-surface"
     >
-      <ArrowDownTrayIcon className="w-8 pr-3" /> {t('downloadAsPdf')}
+      <ArrowDownTrayIcon className="h-5 w-5" aria-hidden="true" />
+      {t('downloadAsPdf')}
     </a>
   );
 };
 
+/** The band with the waves: language, theme and, on the CV, the PDF. */
 const SubMenu = () => {
-  const { t, i18n } = useTranslation('common');
+  const { i18n } = useTranslation('common');
   const router = useRouter();
-  const pathname = router.pathname;
-  const lang = i18n.language;
 
-  let defaultUrl: string;
-  switch (lang) {
-    case 'en':
-      defaultUrl = '/pdf/en.pdf';
-      break;
-    case 'jp':
-      defaultUrl = '/pdf/jp.pdf';
-      break;
-    default:
-      defaultUrl = '/pdf/es.pdf';
-      break;
-  }
-
-  const isHome = pathname === '/';
-  const isCv = pathname === '/cv';
+  const isCv = router.pathname === '/cv';
 
   return (
-    <div
-      className="print:hidden bg-tertiary mt-20 md:mt-0 md:ml-64 md:pr-64 w-full relative z-20"
-      style={{
-        backgroundImage: `url(${typeof bgSubmenu === 'string' ? bgSubmenu : bgSubmenu?.src})`,
-        backgroundAttachment: 'fixed',
-        backgroundRepeat: 'round',
-        overflowX: 'auto',
-      }}
-    >
-      <div className="md:flex text-quaternary w-min text-center mx-auto p-4">
+    <div className="pattern-waves print:hidden bg-band mt-[73px] md:mt-0 md:ml-64 md:pr-64 w-full relative z-20 shadow-[inset_0_-1px_0_rgb(0_0_0/0.08)]">
+      <div className="flex flex-wrap items-center justify-center gap-3 px-4 py-7">
         <LanguageSelector />
         <ThemeSelector />
-        {isCv && <DownloadPdfBtn url={defaultUrl} />}
+        {isCv && <DownloadPdfBtn url={PDF_BY_LANGUAGE[i18n.language] ?? PDF_BY_LANGUAGE.es} />}
       </div>
     </div>
   );

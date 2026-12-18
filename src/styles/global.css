@@ -11,66 +11,333 @@ img {
   overflow-wrap: break-word;
 }
 
-.theme-default {
-  --color-primary: #08d9d6;
-  --color-secondary: #eaeaea;
-  --color-tertiary: #ff2e63;
-  --color-quaternary: #252a34;
-}
+/*
+ * Themes. Each colour is written as "R G B" so Tailwind can add opacity
+ * (bg-primary/80, border-line/10...). The class goes on <html> (see
+ * pages/_document.tsx and src/layout/Layout.tsx), so menus, the side panel
+ * and every page get the same colours.
+ *
+ *   primary       sidebar
+ *   secondary     page background
+ *   tertiary      accent fill (buttons, active item, footer)
+ *   quaternary    main text
+ *   surface       cards and menus
+ *   muted         secondary text
+ *   line          borders (used with low opacity)
+ *   on-tertiary   text on the accent fill
+ *   link          accent used as text
+ *   band          top band behind the waves
+ *   band-ink, page-ink, sidebar-ink   colour of the background patterns
+ */
 
+/* Night: the default one. */
+:root,
 .theme-dark {
-  --color-primary: #222831;
-  --color-secondary: #393e46;
-  --color-tertiary: #00adb5;
-  --color-quaternary: #eeeeee;
+  --color-primary: 13 17 23;
+  --color-secondary: 21 27 35;
+  --color-tertiary: 31 184 193;
+  --color-quaternary: 230 237 243;
+  --color-surface: 28 36 48;
+  --color-muted: 154 168 182;
+  --color-line: 255 255 255;
+  --color-on-tertiary: 4 25 27;
+  --color-link: 72 205 212;
+  --color-sidebar-text: 226 232 240;
+  --color-sidebar-muted: 139 152 166;
+  --color-sidebar-accent: 72 205 212;
+  --color-band: 31 184 193;
+  --color-band-ink: 13 17 23;
+  --band-ink-alpha: 0.34;
+  --color-page-ink: 255 255 255;
+  --page-ink-alpha: 0.025;
+  --color-sidebar-ink: 31 184 193;
+  --sidebar-ink-alpha: 0.07;
+  color-scheme: dark;
 }
 
+/* Day. */
+.theme-light {
+  --color-primary: 255 255 255;
+  --color-secondary: 244 241 234;
+  --color-tertiary: 11 125 132;
+  --color-quaternary: 29 35 42;
+  --color-surface: 255 255 255;
+  --color-muted: 91 102 114;
+  --color-line: 29 35 42;
+  --color-on-tertiary: 255 255 255;
+  --color-link: 10 115 121;
+  --color-sidebar-text: 29 35 42;
+  --color-sidebar-muted: 91 102 114;
+  --color-sidebar-accent: 11 125 132;
+  --color-band: 11 125 132;
+  --color-band-ink: 255 255 255;
+  --band-ink-alpha: 0.16;
+  --color-page-ink: 29 35 42;
+  --page-ink-alpha: 0.035;
+  --color-sidebar-ink: 11 125 132;
+  --sidebar-ink-alpha: 0.06;
+  color-scheme: light;
+}
+
+/* Classic: the colours the site was born with, readable now. */
+.theme-default {
+  --color-primary: 8 217 214;
+  --color-secondary: 234 234 234;
+  --color-tertiary: 204 18 72;
+  --color-quaternary: 37 42 52;
+  --color-surface: 255 255 255;
+  --color-muted: 79 88 102;
+  --color-line: 37 42 52;
+  --color-on-tertiary: 255 255 255;
+  --color-link: 194 16 63;
+  --color-sidebar-text: 37 42 52;
+  --color-sidebar-muted: 28 79 82;
+  --color-sidebar-accent: 138 10 48;
+  --color-band: 204 18 72;
+  --color-band-ink: 37 42 52;
+  --band-ink-alpha: 0.3;
+  --color-page-ink: 37 42 52;
+  --page-ink-alpha: 0.04;
+  --color-sidebar-ink: 37 42 52;
+  --sidebar-ink-alpha: 0.08;
+  color-scheme: light;
+}
+
+/* Troll: Comic Sans, neon and everything slightly crooked. Still readable. */
 .theme-funny {
-  --color-primary: #f9ed69;
-  --color-secondary: #f08a5d;
-  --color-tertiary: #b83b5e;
-  --color-quaternary: #6a2c70;
+  --color-primary: 255 79 216;
+  --color-secondary: 255 244 92;
+  --color-tertiary: 57 255 20;
+  --color-quaternary: 42 10 61;
+  --color-surface: 255 255 255;
+  --color-muted: 93 42 110;
+  --color-line: 42 10 61;
+  --color-on-tertiary: 42 10 61;
+  --color-link: 176 0 138;
+  --color-sidebar-text: 42 10 61;
+  --color-sidebar-muted: 74 20 96;
+  --color-sidebar-accent: 42 10 61;
+  --color-band: 57 255 20;
+  --color-band-ink: 255 0 200;
+  --band-ink-alpha: 0.6;
+  --color-page-ink: 255 0 200;
+  --page-ink-alpha: 0.14;
+  --color-sidebar-ink: 42 10 61;
+  --sidebar-ink-alpha: 0.14;
+  color-scheme: light;
 }
 
-#post h1 {
-  font-size: 2.5rem;
+html {
+  background-color: rgb(var(--color-secondary));
+  color: rgb(var(--color-quaternary));
+}
+
+/*
+ * Background patterns. The SVGs are black shapes used as masks, so each
+ * theme decides their colour and strength.
+ */
+/* :where() keeps this weak, so "absolute" or "md:fixed" on the element still win. */
+:where(.pattern-waves, .pattern-diagonal, .pattern-circuit) {
+  position: relative;
+  isolation: isolate;
+}
+
+.pattern-waves::before,
+.pattern-diagonal::before,
+.pattern-circuit::before {
+  content: '';
+  position: absolute;
+  inset: 0;
+  z-index: -1;
+  pointer-events: none;
+}
+
+.pattern-waves::before {
+  background-color: rgb(var(--color-band-ink) / var(--band-ink-alpha));
+  -webkit-mask: url('../images/svg/endlessClouds.svg') 0 0 / 56px 28px repeat;
+  mask: url('../images/svg/endlessClouds.svg') 0 0 / 56px 28px repeat;
+}
+
+.pattern-diagonal::before {
+  background-color: rgb(var(--color-page-ink) / var(--page-ink-alpha));
+  -webkit-mask: url('../images/svg/diagonalLines.svg') 0 0 / 6px 6px repeat;
+  mask: url('../images/svg/diagonalLines.svg') 0 0 / 6px 6px repeat;
+}
+
+.pattern-circuit::before {
+  background-color: rgb(var(--color-sidebar-ink) / var(--sidebar-ink-alpha));
+  -webkit-mask: url('../images/svg/circuitBoard.svg') 0 0 / 304px 304px repeat;
+  mask: url('../images/svg/circuitBoard.svg') 0 0 / 304px 304px repeat;
+}
+
+/* The troll theme. */
+.theme-funny body,
+.theme-funny body * {
+  font-family: 'Comic Sans MS', 'Comic Neue', 'Chalkboard SE', 'Comic Sans', cursive !important;
+}
+
+.theme-funny h1,
+.theme-funny h2,
+.theme-funny h3 {
+  text-shadow:
+    2px 2px 0 rgb(0 255 255),
+    4px 4px 0 rgb(255 0 200 / 0.5);
+}
+
+.theme-funny .troll-tilt:nth-child(odd) {
+  transform: rotate(-1.2deg);
+}
+
+.theme-funny .troll-tilt:nth-child(even) {
+  transform: rotate(1deg);
+}
+
+.theme-funny .troll-card {
+  border: 3px solid rgb(var(--color-quaternary));
+  box-shadow: 6px 6px 0 rgb(var(--color-quaternary));
+}
+
+/* Lime on pink needs a dark edge to read as "you are here". */
+.theme-funny [aria-current='page'] {
+  outline: 2px solid rgb(var(--color-quaternary));
+  box-shadow: 3px 3px 0 rgb(var(--color-quaternary));
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  .theme-funny .pattern-waves::before {
+    animation: troll-waves 6s linear infinite;
+  }
+
+  .theme-funny .troll-spin:hover {
+    animation: troll-spin 0.8s ease-in-out;
+  }
+
+  .theme-funny .troll-tilt:hover {
+    transform: rotate(0deg) scale(1.02);
+  }
+}
+
+@keyframes troll-waves {
+  to {
+    -webkit-mask-position: 56px 0;
+    mask-position: 56px 0;
+  }
+}
+
+@keyframes troll-spin {
+  to {
+    transform: rotate(360deg);
+  }
+}
+
+/* Article text (the HTML saved by the editor). Tailwind resets lists and links, so they're set here. */
+#post {
+  font-size: 1.0625rem;
+  line-height: 1.75;
+}
+#post h1,
+#post h2,
+#post h3,
+#post h4,
+#post h5,
+#post h6 {
   font-weight: 700;
-  line-height: 1.2;
-  margin-bottom: 1.5rem;
+  line-height: 1.25;
+  letter-spacing: -0.01em;
+  margin: 2.25rem 0 0.75rem;
+}
+#post > :first-child {
+  margin-top: 0;
+}
+#post h1 {
+  font-size: 2rem;
 }
 #post h2 {
-  font-size: 2rem;
-  font-weight: 700;
-  line-height: 1.2;
-  margin-bottom: 1.5rem;
+  font-size: 1.6rem;
 }
 #post h3 {
-  font-size: 1.75rem;
-  font-weight: 700;
-  line-height: 1.2;
-  margin-bottom: 1.5rem;
+  font-size: 1.35rem;
 }
 #post h4 {
-  font-size: 1.5rem;
-  font-weight: 700;
-  line-height: 1.2;
-  margin-bottom: 1.5rem;
+  font-size: 1.2rem;
 }
-#post h5 {
-  font-size: 1.25rem;
-  font-weight: 700;
-  line-height: 1.2;
-  margin-bottom: 1.5rem;
-}
+#post h5,
 #post h6 {
-  font-size: 1rem;
+  font-size: 1.05rem;
+}
+#post p {
+  margin: 0 0 1rem;
+}
+#post a {
+  color: rgb(var(--color-link));
+  text-decoration: underline;
+  text-underline-offset: 3px;
+}
+#post ul,
+#post ol {
+  margin: 0 0 1.25rem;
+  padding-left: 1.5rem;
+}
+#post ul {
+  list-style: disc;
+}
+#post ol {
+  list-style: decimal;
+}
+#post li {
+  margin: 0.35rem 0;
+}
+#post li::marker {
+  color: rgb(var(--color-link));
+}
+#post strong {
   font-weight: 700;
-  line-height: 1.2;
-  margin-bottom: 1.5rem;
+}
+#post img {
+  height: auto;
+  margin: 1.75rem auto;
+  border-radius: 1rem;
+}
+#post iframe {
+  width: 100%;
+  height: auto;
+  aspect-ratio: 16 / 9;
+  margin: 1.75rem 0;
+  border-radius: 1rem;
+}
+#post blockquote {
+  margin: 1.5rem 0;
+  padding-left: 1rem;
+  border-left: 4px solid rgb(var(--color-tertiary));
+  color: rgb(var(--color-muted));
+}
+#post code {
+  padding: 0.1rem 0.35rem;
+  border-radius: 0.4rem;
+  background: rgb(var(--color-line) / 0.08);
+  font-size: 0.9em;
+}
+#post pre {
+  margin: 1.5rem 0;
+  padding: 1rem;
+  overflow-x: auto;
+  border-radius: 0.75rem;
+  background: rgb(var(--color-line) / 0.08);
 }
 
 @media print {
   .no-print {
     display: none !important;
+  }
+
+  /* The printed CV is always black on white, whatever the theme. */
+  html {
+    background: #fff !important;
+  }
+
+  /* ...and never in Comic Sans. */
+  html.theme-funny body * {
+    font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif !important;
+    text-shadow: none !important;
   }
 }

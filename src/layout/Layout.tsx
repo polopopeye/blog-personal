@@ -1,6 +1,6 @@
-import { useEffect, ReactNode } from 'react';
+import { useEffect, useRef, ReactNode } from 'react';
 import { useSelector } from 'react-redux';
-import type { RootState } from '../store';
+import store, { type RootState } from '../store';
 
 import Header from './header/Header';
 
@@ -10,17 +10,40 @@ import Footer from './footer/Footer';
 import SubMenu from './Menu/SubMenu/SubMenu';
 
 import getArticlesList from './../components/articlesList/modules/getArticlesList';
+import currentThemeSlice from '../store/slice/currentTheme';
+import { applyTheme, isTheme, paintedTheme } from '../components/themeSelector/themes';
 
-import bgPage from '../images/svg/diagonalLines.svg';
 import TagManager from 'react-gtm-module';
 
 interface LayoutProps {
   children: ReactNode;
 }
 
+/**
+ * Keeps the theme on <html> in step with the store. On the first run it
+ * adopts the theme the boot script already painted (the one saved from the
+ * last visit) instead of overwriting it with the store's default.
+ */
+const useTheme = () => {
+  const currentTheme = useSelector((state: RootState) => state.currentTheme);
+  const adopted = useRef(false);
+
+  useEffect(() => {
+    if (!adopted.current) {
+      adopted.current = true;
+      const painted = paintedTheme();
+      if (painted && painted !== currentTheme) {
+        store.dispatch(currentThemeSlice.actions.setData(painted));
+        return;
+      }
+    }
+    if (isTheme(currentTheme)) applyTheme(currentTheme);
+  }, [currentTheme]);
+};
+
 const Layout = ({ children }: LayoutProps) => {
   const articles = useSelector((state: RootState) => state.articles || []);
-  const currentTheme = useSelector((state: RootState) => state.currentTheme || 'theme-default');
+  useTheme();
 
   useEffect(() => {
     if (articles.length === 0) {
@@ -34,30 +57,21 @@ const Layout = ({ children }: LayoutProps) => {
 
   return (
     <>
-      <script
-        async
-        src="https://www.googletagmanager.com/gtag/js?id=G-GX77BSZGDV"
-      ></script>
+      <script async src="https://www.googletagmanager.com/gtag/js?id=G-GX77BSZGDV"></script>
       <div
-        className={
-          'flex flex-row min-h-screen bg-secondary text-quaternary ' +
-          currentTheme
-        }
-        style={{ backgroundImage: `url(${bgPage})`, overflow: 'hidden' }}
+        className="pattern-diagonal flex flex-row min-h-screen bg-secondary text-quaternary"
+        style={{ overflow: 'hidden' }}
       >
         <Sidebar />
         <main className="flex flex-col flex-grow  w-full -ml-64 md:ml-0 transition-all duration-150 ease-in">
-          <Header siteTitle="Blog Personal Kenneth" />
+          <Header />
           <SubMenu />
-          <div className="flex flex-col  md:ml-64 md:pr-64 w-full">
-            {children}
-          </div>
+          <div className="flex flex-col flex-grow md:ml-64 md:pr-64 w-full">{children}</div>
           <Footer />
         </main>
       </div>
     </>
   );
 };
-
 
 export default Layout;

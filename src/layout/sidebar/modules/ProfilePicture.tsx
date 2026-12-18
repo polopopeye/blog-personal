@@ -6,13 +6,15 @@ import { useTranslation } from 'next-i18next';
 const ProfilePicture = () => {
   const { t } = useTranslation('common');
   return (
-    <div className="inline-flex ">
+    <div className="troll-spin inline-flex rounded-full p-1 ring-2 ring-tertiary">
       <Image
         alt={t('tooHotPerson')}
-        className="rounded-full border-white border-8"
+        className="h-28 w-28 rounded-full object-cover"
         src={profileUrl}
-        width={100}
-        height={100}
+        width={112}
+        height={112}
+        // No "priority": it adds a <link> through next/head, and next/head then
+        // blanks the page title that Helmet (src/components/seo.tsx) sets.
       />
     </div>
   );

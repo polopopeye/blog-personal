@@ -10,11 +10,11 @@
   "curriculum.title": "Curriculum ",
   "dashboard.title": "Panel de Control ",
   "create.title": "Crear ",
-  "selectTheme": "Seleccionar Tema",
+  "selectTheme": "Tema",
   "selectLanguage": "Idioma",
-  "theme-dark": "Tema Dark",
-  "theme-default": "Tema Default",
-  "theme-funny": "Tema Funny",
+  "theme-dark": "Noche",
+  "theme-default": "Clásico",
+  "theme-funny": "Modo troll 🤡",
   "sryNotFound": "Sry, no hay resultados...",
   "edit": "Editar Artículo",
   "fetching": "Cargando artículo...",
@@ -87,5 +87,6 @@
   "footercvmsg": "Proyectos personales en mi Github \"polopopeye\" o en mi blog, kennethsuarez.es",
   "educationTitle": "EDUCACIÓN",
   "education1": "Técnico en sistemas microinformaticos y redes locales",
-  "education2": "Comencé un MSC de Seguridad Cibernética en Estonia, pero decidí enfocarme más en el desarrollo web que es lo que mas me gusta"
+  "education2": "Comencé un MSC de Seguridad Cibernética en Estonia, pero decidí enfocarme más en el desarrollo web que es lo que mas me gusta",
+  "theme-light": "Día"
 }

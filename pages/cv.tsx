@@ -126,7 +126,8 @@ const Cv = () => {
     <Layout>
       <Seo title="Curriculum Vitae" />
 
-      <div className="p-1 mx-auto page   print:max-w-letter md:max-w-letter md:h-letter xsm:p-8 sm:p-9 md:p-16 bg-white">
+      {/* On screen the CV is a sheet of paper over the theme; printed, it's unchanged. */}
+      <div className="p-1 mx-auto page   print:max-w-letter md:max-w-letter md:h-letter xsm:p-8 sm:p-9 md:p-16 bg-white screen:md:my-10 screen:md:w-[calc(100%-4rem)] screen:md:max-w-5xl screen:md:rounded-2xl screen:md:shadow-2xl screen:md:shadow-black/30 screen:md:ring-1 screen:md:ring-line/10">
         <header className="flex items-center mb-8 ">
           <div className="initials-container mr-5 text-base leading-none text-white bg-gray-900 font-medium px-3">
             <div className="initial text-center">K</div>

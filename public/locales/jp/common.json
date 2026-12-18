@@ -10,11 +10,11 @@
   "curriculum.title": "履歴書 ",
   "dashboard.title": "ダッシュボード ",
   "create.title": "作成 ",
-  "selectTheme": "テーマを選択",
+  "selectTheme": "テーマ",
   "selectLanguage": "言語",
-  "theme-dark": "ダークテーマ",
-  "theme-default": "デフォルトテーマ",
-  "theme-funny": "ファニーテーマ",
+  "theme-dark": "ナイト",
+  "theme-default": "クラシック",
+  "theme-funny": "トロールモード 🤡",
   "sryNotFound": "申し訳ありませんが、結果がありません...",
   "edit": "記事を編集",
   "fetching": "記事を読み込み中...",
@@ -87,5 +87,6 @@
   "footercvmsg": "私のGithub \"polopopeye\"または私のブログkennethsuarez.esの個人プロジェクト",
   "educationTitle": "教育",
   "education1": "マイクロコンピュータシステムとローカルネットワークの技術者",
-  "education2": "エストニアでサイバーセキュリティのMSCを始めましたが、私が最も好きなWebevelopmentにもっと焦点を当てることにしました"
+  "education2": "エストニアでサイバーセキュリティのMSCを始めましたが、私が最も好きなWebevelopmentにもっと焦点を当てることにしました",
+  "theme-light": "デイ"
 }

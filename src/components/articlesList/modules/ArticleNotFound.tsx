@@ -4,33 +4,26 @@ import { notFoundImgs } from '../../utils/globalConsts';
 import randomNumber from '../../utils/randomNumber';
 
 const ArticleNotFound = ({ display = 'none' }) => {
-  const [imgIndex, setImgIndex] = useState(
-    randomNumber(0, notFoundImgs.length - 1)
-  );
+  // Random only in the browser: picking it during render made the server and
+  // the browser disagree (hydration error).
+  const [imgIndex, setImgIndex] = useState(0);
 
   useEffect(() => {
-    setInterval(() => {
-      setImgIndex(randomNumber(0, notFoundImgs.length - 1));
-    }, 5000);
+    const pick = () => setImgIndex(randomNumber(0, notFoundImgs.length - 1));
+    pick();
+    const timer = setInterval(pick, 5000);
+    return () => clearInterval(timer);
   }, []);
 
   const { t } = useTranslation('common');
 
   return (
     <>
-      <h1
-        id="noresultsIndex"
-        className="text-2xl text-center p-2 select-none"
-        style={{ display: display }}
-      >
+      <h1 id="noresultsIndex" className="text-2xl text-center p-2 select-none" style={{ display: display }}>
         {t('sryNotFound')}
 
         <center>
-          <img
-            src={notFoundImgs[imgIndex]}
-            alt="sry"
-            className="w-full rounded-xl select-none pt-12 md:w-64"
-          />
+          <img src={notFoundImgs[imgIndex]} alt="sry" className="w-full rounded-xl select-none pt-12 md:w-64" />
         </center>
       </h1>
     </>

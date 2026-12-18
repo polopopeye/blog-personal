@@ -15,7 +15,9 @@ const ArticleList = () => {
       .articles.filter((art) => art.lang === i18Lang)
       .sort((a, b) => Number(b.timeStamp) - Number(a.timeStamp));
 
-  const [articles, setArticles] = useState<typeof store extends { getState: () => { articles: infer A } } ? A : never>([] as any);
+  const [articles, setArticles] = useState<typeof store extends { getState: () => { articles: infer A } } ? A : never>(
+    [] as any,
+  );
 
   useEffect(() => {
     setMounted(true);
@@ -31,7 +33,7 @@ const ArticleList = () => {
   if (!mounted) return null;
 
   return (
-    <section className="bg-secondary w-full md:max-w-5xl mx-auto flex-start justify-center items-center p-4">
+    <section className="w-full md:max-w-5xl mx-auto px-4 py-10 sm:px-8">
       <ArticleNotFound />
 
       {articles.map((dataPost, index) => {

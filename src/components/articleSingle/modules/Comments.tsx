@@ -82,7 +82,7 @@ const Comments = ({ articleId }: CommentsProps) => {
   };
 
   return (
-    <section className="mt-8 border-t border-gray-600 pt-6">
+    <section className="troll-card mt-8 rounded-3xl bg-surface p-6 text-quaternary shadow-xl shadow-black/10 ring-1 ring-line/10 sm:p-10">
       <h2 className="text-lg font-bold mb-4">Comentarios ({comments.length})</h2>
 
       <form onSubmit={handleSubmit} className="mb-6 space-y-3">
@@ -92,7 +92,7 @@ const Comments = ({ articleId }: CommentsProps) => {
           value={name}
           onChange={(e) => setName(e.target.value)}
           disabled={!!user?.displayName}
-          className="w-full p-3 rounded border border-gray-500 bg-primary text-quaternary placeholder-gray-400 focus:outline-none focus:border-blue-400"
+          className="w-full rounded-xl border-0 bg-secondary px-4 py-3 text-quaternary ring-1 ring-line/15 placeholder:text-muted focus:outline-none focus:ring-2 focus:ring-tertiary"
           required
         />
         <textarea
@@ -100,32 +100,26 @@ const Comments = ({ articleId }: CommentsProps) => {
           value={text}
           onChange={(e) => setText(e.target.value)}
           rows={3}
-          className="w-full p-3 rounded border border-gray-500 bg-primary text-quaternary placeholder-gray-400 focus:outline-none focus:border-blue-400 resize-y"
+          className="w-full rounded-xl border-0 bg-secondary px-4 py-3 text-quaternary ring-1 ring-line/15 placeholder:text-muted focus:outline-none focus:ring-2 focus:ring-tertiary resize-y"
           required
         />
         <button
           type="submit"
           disabled={sending || !name.trim() || !text.trim()}
-          className="px-6 py-2 bg-blue-600 text-white rounded hover:bg-blue-700 disabled:opacity-50 disabled:cursor-not-allowed transition-colors"
+          className="rounded-full bg-tertiary px-6 py-2.5 font-semibold text-on-tertiary transition hover:opacity-90 disabled:cursor-not-allowed disabled:opacity-50"
         >
           {sending ? 'Enviando...' : 'Comentar'}
         </button>
-        {user && (
-          <span className="ml-3 text-sm text-gray-400">
-            Conectado como {user.displayName}
-          </span>
-        )}
+        {user && <span className="ml-3 text-sm text-muted">Conectado como {user.displayName}</span>}
       </form>
 
       <div className="space-y-4">
-        {comments.length === 0 && (
-          <p className="text-gray-400 text-sm">No hay comentarios aún. ¡Sé el primero!</p>
-        )}
+        {comments.length === 0 && <p className="text-muted text-sm">No hay comentarios aún. ¡Sé el primero!</p>}
         {comments.map((comment) => (
-          <div key={comment.id} className="p-4 rounded bg-primary border border-gray-600">
+          <div key={comment.id} className="rounded-2xl bg-secondary p-4 ring-1 ring-line/10">
             <div className="flex justify-between items-center mb-2">
               <span className="font-semibold text-sm">{comment.name}</span>
-              <span className="text-xs text-gray-400">{formatDate(comment.createdAt)}</span>
+              <span className="text-xs text-muted">{formatDate(comment.createdAt)}</span>
             </div>
             <p className="text-sm whitespace-pre-wrap">{comment.text}</p>
           </div>

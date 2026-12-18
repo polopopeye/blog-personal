@@ -47,13 +47,16 @@ function displayResults(searchInput) {
     return nextText.replace(/\W/gm, '');
   }
 
+  // The home is "/" in Spanish and "/en" or "/jp" in the other languages.
+  const isHome = /^\/(?:(?:es|en|jp)\/?)?$/.test(window.location.pathname);
+
   let classElement = 'filteredSearch';
   const elements = document.getElementsByClassName(classElement);
 
   if (elements.length > 0) {
     const filter = searchNormalize(searchInput.value);
 
-    if (filter.length === 0 && window.location.pathname !== '/') {
+    if (filter.length === 0 && !isHome) {
       for (let i = 0; i < elements.length; i++) {
         const element = elements[i];
         (element as HTMLElement).style.display = 'none';
@@ -76,8 +79,7 @@ function displayResults(searchInput) {
     if (numberOfMatches > 0) {
       document.getElementById('noresultsIndex')!.style.display = 'none';
     } else {
-      if (filter.length !== 0)
-        document.getElementById('noresultsIndex')!.style.display = 'block';
+      if (filter.length !== 0) document.getElementById('noresultsIndex')!.style.display = 'block';
     }
   }
 }
@@ -88,10 +90,11 @@ const SearchInput = () => {
 
   return (
     <>
-      <div className="md:flex w-full relative pt-3">
-        <div className="inline-flex items-center justify-center absolute left-1 top-1 h-full w-8 text-primary">
-          <MagnifyingGlassIcon />
-        </div>
+      <div className="relative w-full">
+        <MagnifyingGlassIcon
+          className="pointer-events-none absolute left-4 top-1/2 h-5 w-5 -translate-y-1/2 text-muted"
+          aria-hidden="true"
+        />
         <input
           ref={searchInputRef}
           onKeyUp={() => {
@@ -101,25 +104,18 @@ const SearchInput = () => {
             displayResults(searchInputRef.current);
           }}
           onBlur={() => {
-            if (window.location.pathname !== '/') {
+            if (!/^\/(?:(?:es|en|jp)\/?)?$/.test(window.location.pathname)) {
               setTimeout(() => {
-                document.getElementById('noresultsIndex')!.style.display =
-                  'none';
-                for (
-                  let i = 0;
-                  i < document.getElementsByClassName('filteredSearch').length;
-                  i++
-                ) {
-                  const itemSearch = document.getElementsByClassName(
-                    'filteredSearch'
-                  )[i];
+                document.getElementById('noresultsIndex')!.style.display = 'none';
+                for (let i = 0; i < document.getElementsByClassName('filteredSearch').length; i++) {
+                  const itemSearch = document.getElementsByClassName('filteredSearch')[i];
                   (itemSearch as HTMLElement).style.display = 'none';
                 }
               }, 500);
             }
           }}
           type="text"
-          className="focus:border-indigo-400 focus:outline-none sm:text-base placeholder-gray-500 pl-10 pr-4 rounded-lg border border-gray-300 w-full h-10 text-sm bg-quaternary text-primary"
+          className="h-11 w-full rounded-full border-0 bg-surface pl-11 pr-4 text-sm text-quaternary shadow-sm ring-1 ring-line/15 placeholder:text-muted focus:outline-none focus:ring-2 focus:ring-tertiary sm:text-base"
           placeholder={t('search')}
         />
       </div>
