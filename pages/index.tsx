@@ -1,26 +1,26 @@
-import SiteLayout from '../src/site/SiteLayout';
-import HomePage from '../src/site/HomePage';
-import SiteHead from '../src/site/SiteHead';
+import Layout from '../src/layout/Layout';
+import Seo from '../src/components/seo';
+import ArticleList from '../src/components/articlesList/ArticleList';
 import { useTranslation } from 'next-i18next';
 import { serverSideTranslations } from 'next-i18next/serverSideTranslations';
 import { GetStaticProps } from 'next';
 
 const IndexPage = () => {
-  const { t } = useTranslation('site');
+  const { t } = useTranslation('common');
   return (
-    <SiteLayout>
-      <SiteHead title={t('seo.home')} description={t('hero.title') + ' ' + t('hero.sub')} />
-      <HomePage />
-    </SiteLayout>
+    <Layout>
+      <Seo title={t('home')} />
+      <ArticleList />
+    </Layout>
   );
 };
 
 export const getStaticProps: GetStaticProps = async ({ locale }) => {
   return {
     props: {
-      ...(await serverSideTranslations(locale || 'es', ['common', 'site'])),
+      ...(await serverSideTranslations(locale || 'es', ['common'])),
     },
   };
-};
+}
 
 export default IndexPage;

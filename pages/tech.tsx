@@ -1,27 +1,27 @@
-import SiteLayout from '../src/site/SiteLayout';
-import TechPage from '../src/site/TechPage';
-import SiteHead from '../src/site/SiteHead';
+import Layout from '../src/layout/Layout';
+import Seo from '../src/components/seo';
+import TechGallery from '../src/components/Tech/Tech';
 import { useTranslation } from 'next-i18next';
 import { serverSideTranslations } from 'next-i18next/serverSideTranslations';
 import { GetStaticProps } from 'next';
 
 const Tech = () => {
-  const { t } = useTranslation('site');
+  const { t } = useTranslation('common');
 
   return (
-    <SiteLayout>
-      <SiteHead title={t('seo.tech')} description={t('tech.title') + '. ' + t('tech.intro')} />
-      <TechPage />
-    </SiteLayout>
+    <Layout>
+      <Seo title={t('tech')} />
+      <TechGallery />
+    </Layout>
   );
 };
 
 export const getStaticProps: GetStaticProps = async ({ locale }) => {
   return {
     props: {
-      ...(await serverSideTranslations(locale || 'es', ['common', 'site'])),
+      ...(await serverSideTranslations(locale || 'es', ['common'])),
     },
   };
-};
+}
 
 export default Tech;
