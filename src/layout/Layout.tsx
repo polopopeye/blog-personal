@@ -60,17 +60,19 @@ const Layout = ({ children }: LayoutProps) => {
     <>
       <script async src="https://www.googletagmanager.com/gtag/js?id=G-GX77BSZGDV"></script>
       <div
-        className="pattern-diagonal flex flex-row min-h-screen bg-secondary text-quaternary"
+        // Printed it is white: a hair of the theme's dark background showed
+        // as a grey line down the right edge of the CV.
+        className="pattern-diagonal flex flex-row min-h-screen bg-secondary print:bg-white text-quaternary"
         // "clip" hides the sideways overflow like "hidden" did, but without
         // becoming a scroll box, so sticky bars (the tech filters) still work.
         style={{ overflow: 'clip' }}
       >
         <FunnyFloaters />
         <Sidebar />
-        <main className="flex flex-col flex-grow  w-full -ml-64 md:ml-0 transition-all duration-150 ease-in">
+        <main className="flex flex-col flex-grow  w-full -ml-64 md:ml-0 print:ml-0 transition-all duration-150 ease-in">
           <Header />
           <SubMenu />
-          <div className="flex flex-col flex-grow md:ml-64 md:pr-64 w-full">{children}</div>
+          <div className="flex flex-col flex-grow md:ml-64 md:pr-64 print:ml-0 print:pr-0 w-full">{children}</div>
           <Footer />
         </main>
       </div>

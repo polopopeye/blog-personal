@@ -12,7 +12,14 @@ import {
   faPython,
   faReact,
 } from '@fortawesome/free-brands-svg-icons';
-import { ChatBubbleLeftRightIcon, CircleStackIcon, CubeTransparentIcon } from '@heroicons/react/24/outline';
+import {
+  ArrowPathIcon,
+  ChatBubbleLeftRightIcon,
+  CircleStackIcon,
+  CpuChipIcon,
+  CubeTransparentIcon,
+  SparklesIcon,
+} from '@heroicons/react/24/outline';
 
 import angularLogo from '../../images/icons/tech/angular.png';
 import bootstrapLogo from '../../images/icons/tech/bootstrap.png';
@@ -40,7 +47,7 @@ import typescriptLogo from '../../images/icons/tech/typescript.png';
 import webglLogo from '../../images/icons/tech/webgl.png';
 import wordpressLogo from '../../images/icons/tech/wordpress.png';
 
-export const CATEGORIES = ['frontend', 'backend', 'cloud', 'data', 'testing', 'mobile', 'tools'] as const;
+export const CATEGORIES = ['frontend', 'backend', 'cloud', 'data', 'testing', 'mobile', 'ai', 'tools'] as const;
 export type Category = (typeof CATEGORIES)[number];
 
 /** A logo file, a brand icon, a UI icon, or (for brands without one here) a badge with their initials. */
@@ -227,7 +234,7 @@ export const TECHS: TechItem[] = [
   {
     id: 'tensorflowjs',
     name: 'TensorFlow.js',
-    categories: ['frontend'],
+    categories: ['frontend', 'ai'],
     years: '> 4',
     since: '2016',
     logo: image(tensorflowLogo),
@@ -292,7 +299,7 @@ export const TECHS: TechItem[] = [
   {
     id: 'nlpjs',
     name: 'NLP.js',
-    categories: ['backend'],
+    categories: ['backend', 'ai'],
     years: '< 1',
     logo: { kind: 'icon', icon: ChatBubbleLeftRightIcon, color: '#0EA5E9' },
     description: 'techDesc.nlpjs',
@@ -402,7 +409,7 @@ export const TECHS: TechItem[] = [
     id: 'terraform',
     name: 'Terraform',
     categories: ['cloud'],
-    years: '1',
+    years: '2',
     logo: { kind: 'badge', text: 'Tf', color: '#7B42BC' },
     description: 'techDesc.terraform',
     aliases: ['iac', 'infra', 'hcl'],
@@ -486,6 +493,24 @@ export const TECHS: TechItem[] = [
     logo: { kind: 'brand', icon: faDocker, color: '#2496ED' },
     description: 'techDesc.docker',
     aliases: ['containers', 'compose'],
+  },
+  {
+    id: 'ci-cd',
+    name: 'CI/CD',
+    categories: ['cloud', 'tools'],
+    years: '> 2',
+    logo: { kind: 'icon', icon: ArrowPathIcon, color: '#2088FF' },
+    description: 'techDesc.cicd',
+    aliases: ['github actions', 'gitlab ci', 'pipelines', 'devops', 'deploy'],
+  },
+  {
+    id: 'kafka',
+    name: 'Kafka',
+    categories: ['backend', 'cloud'],
+    years: '> 2',
+    logo: { kind: 'badge', text: 'Kf', color: '#6B7280' },
+    description: 'techDesc.kafka',
+    aliases: ['events', 'event-driven', 'streaming', 'queues'],
   },
 
   // Data
@@ -579,6 +604,29 @@ export const TECHS: TechItem[] = [
     logo: { kind: 'badge', text: 'Sq', color: '#4E9BCD' },
     description: 'techDesc.sonarqube',
     aliases: ['quality', 'static analysis', 'lint'],
+  },
+
+  // AI
+  {
+    id: 'claude-code',
+    name: 'Claude Code',
+    categories: ['ai', 'tools'],
+    years: '> 1',
+    since: '2025',
+    favorite: true,
+    logo: { kind: 'icon', icon: SparklesIcon, color: '#D97757' },
+    description: 'techDesc.claudeCode',
+    aliases: ['ia', 'llm', 'anthropic', 'mcp', 'agents'],
+  },
+  {
+    id: 'llm-agents',
+    name: 'LLM · Agents',
+    categories: ['ai', 'backend'],
+    since: '2026',
+    favorite: true,
+    logo: { kind: 'icon', icon: CpuChipIcon, color: '#7C5CFF' },
+    description: 'techDesc.llmAgents',
+    aliases: ['ia', 'ai', 'mcp', 'agents-hub', 'assistant', 'claude'],
   },
 
   // Tools

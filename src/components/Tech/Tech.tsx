@@ -72,7 +72,7 @@ const Tech = () => {
               tech={tech}
               index={index}
               matcher={matcher}
-              yearsLabel={yearsLabel(tech.years)}
+              yearsLabel={yearsLabel(tech.years) ?? (tech.since ? t('sinceYear', { year: tech.since }) : null)}
               favoriteLabel={t('techPage.favorites')}
               onOpen={setOpen}
             />

@@ -567,14 +567,34 @@ html.theme-switching *::after {
   background: rgb(var(--color-line) / 0.08);
 }
 
+/* The CV, on screen and printed, with the same font on every computer. */
+.cv-sheet {
+  font-family: 'Inter', 'Hiragino Sans', 'Noto Sans CJK JP', 'Noto Sans JP', ui-sans-serif, system-ui, sans-serif;
+}
+
+/*
+ * The margins of the printed CV live here, not in the print dialog: the same
+ * on the four sides of every page, whoever prints it.
+ */
+@page {
+  size: A4;
+  margin: 12mm 14mm;
+}
+
 @media print {
   .no-print {
     display: none !important;
   }
 
-  /* The printed CV is always black on white, whatever the theme. */
+  /*
+   * The printed CV is always black on white, whatever the theme: with a dark
+   * "color-scheme" the browser paints the margins of the sheet black.
+   */
   html {
     background: #fff !important;
+    color-scheme: light !important;
+    /* Everything is in rem, so the whole CV shrinks evenly to two sheets. */
+    font-size: 91.5%;
   }
 
   .pattern-diagonal::before,
@@ -585,7 +605,7 @@ html.theme-switching *::after {
 
   /* ...and never in Comic Sans. */
   html.theme-funny body * {
-    font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif !important;
+    font-family: 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif !important;
     text-shadow: none !important;
   }
 }
