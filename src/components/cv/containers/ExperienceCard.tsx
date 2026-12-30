@@ -3,7 +3,7 @@ import { ReactNode } from 'react';
 interface ExperienceCardProps {
   title: string;
   dates: string;
-  /** The position. A job with nothing else to tell leaves it out. */
+  /** The position. Without it, CV parsers take the one of the reference ("CEO") as yours. */
   role?: string;
   description: ReactNode;
   referenceSpan?: string;
@@ -17,7 +17,7 @@ const ExperienceCard = ({
   description,
   referenceSpan,
 }: ExperienceCardProps) => (
-  <article className="mt-4 break-inside-avoid print:mt-2 text-sm leading-normal text-gray-700">
+  <article className="mt-4 break-inside-avoid print:mt-1.5 text-sm leading-normal text-gray-700">
     <header className="flex flex-wrap items-baseline justify-between gap-x-4">
       <h3 className="text-base font-semibold text-gray-900">{title}</h3>
       <p className="tabular-nums text-gray-600">{dates}</p>
@@ -30,7 +30,7 @@ const ExperienceCard = ({
         )}
       </div>
     )}
-    <div className="mt-0.5">{description}</div>
+    <div className="mt-0.5 print:mt-0">{description}</div>
   </article>
 );
 
